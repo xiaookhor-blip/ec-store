@@ -1,0 +1,18 @@
+# 公共目录的 Apache 配置
+# Public directory Apache configuration
+
+# 设置默认首页
+DirectoryIndex index.php
+
+# 允许访问 PHP 文件
+<FilesMatch "\.php$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# 安全：禁止访问敏感文件
+<FilesMatch "(config|includes|functions)\.(php|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+

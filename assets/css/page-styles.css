@@ -1,0 +1,846 @@
+/* ====================================
+   页面特定样式 - 每个页面完全不同的风格
+   ==================================== */
+
+/* ====================================
+   管理页面样式
+   ==================================== */
+
+
+/* ====================================
+   管理后台 - 统一现代风格 (Unified admin theme)
+   All admin pages share one consistent layout language:
+   a neutral light background, white content cards, a shared
+   slate/indigo palette from the navbar, and a small per-section
+   accent color used only for headers/highlights so each area is
+   still easy to tell apart at a glance.
+   ==================================== */
+
+body.page-dashboard,
+body.page-products,
+body.page-categories,
+body.page-orders,
+body.page-users,
+body.page-product-add,
+body.page-product-edit {
+    background: linear-gradient(160deg, #f5f0ff 0%, #fdf0f7 50%, #fff6ec 100%);
+    min-height: 100vh;
+}
+
+body.page-dashboard .admin-main,
+body.page-products .admin-main,
+body.page-categories .admin-main,
+body.page-orders .admin-main,
+body.page-users .admin-main,
+body.page-product-add .admin-main,
+body.page-product-edit .admin-main {
+    background: transparent;
+}
+
+/* Content card - scoped to the main content only so it never touches
+   the navbar/footer .container (that was the bug making the admin
+   navbar text unreadable). */
+body.page-dashboard .admin-main .container,
+body.page-products .admin-main .container,
+body.page-categories .admin-main .container,
+body.page-orders .admin-main .container,
+body.page-users .admin-main .container,
+body.page-product-add .admin-main .container,
+body.page-product-edit .admin-main .container {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+}
+
+body.page-dashboard h1,
+body.page-products h1,
+body.page-categories h1,
+body.page-orders h1,
+body.page-users h1,
+body.page-product-add h1,
+body.page-product-edit h1 {
+    color: #111827;
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin-bottom: 1.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* Section accent colors - drawn from the same brand palette as the
+   homepage, used sparingly for wayfinding only */
+body.page-dashboard { --section-accent: #7b2ff7; }
+body.page-products { --section-accent: #06beb6; }
+body.page-categories { --section-accent: #f107a3; }
+body.page-orders { --section-accent: #4a90e2; }
+body.page-users { --section-accent: #a56cf0; }
+body.page-product-add { --section-accent: #ff8a3d; }
+body.page-product-edit { --section-accent: #ff6b6b; }
+
+body.page-dashboard .admin-page-header,
+body.page-products .admin-page-header,
+body.page-categories .admin-page-header,
+body.page-orders .admin-page-header,
+body.page-users .admin-page-header,
+body.page-product-add .admin-page-header,
+body.page-product-edit .admin-page-header {
+    background: #f8fafc;
+    padding: 1.25rem 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--section-accent);
+}
+
+body.page-dashboard .admin-page-header h1,
+body.page-products .admin-page-header h1,
+body.page-categories .admin-page-header h1,
+body.page-orders .admin-page-header h1,
+body.page-users .admin-page-header h1,
+body.page-product-add .admin-page-header h1,
+body.page-product-edit .admin-page-header h1 {
+    color: #111827;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-size: 1.6rem;
+}
+
+body.page-dashboard .admin-section,
+body.page-categories .admin-section {
+    border-left: 4px solid var(--section-accent);
+}
+
+body.page-dashboard .admin-section h2,
+body.page-categories .admin-section h2 {
+    color: #111827;
+    border-bottom: 2px solid var(--section-accent);
+}
+
+/* Stat cards (dashboard + users) */
+body.page-dashboard .stat-card,
+body.page-users .stats-grid .stat-card {
+    background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 8px 20px rgba(123, 47, 247, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body.page-dashboard .stat-card:hover,
+body.page-users .stats-grid .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(123, 47, 247, 0.4);
+}
+
+/* A little variety across the stat cards so the dashboard reads as
+   colorful rather than one repeated tile */
+body.page-dashboard .stats-grid .stat-card:nth-child(5n+2) {
+    background: linear-gradient(135deg, #f107a3 0%, #ff8a3d 100%);
+}
+body.page-dashboard .stats-grid .stat-card:nth-child(5n+3) {
+    background: linear-gradient(135deg, #06beb6 0%, #4a90e2 100%);
+}
+body.page-dashboard .stats-grid .stat-card:nth-child(5n+4) {
+    background: linear-gradient(135deg, #4a90e2 0%, #7b2ff7 100%);
+}
+body.page-dashboard .stats-grid .stat-card:nth-child(5n+5) {
+    background: linear-gradient(135deg, #ff8a3d 0%, #f107a3 100%);
+}
+
+body.page-dashboard .stat-card h3,
+body.page-users .stats-grid .stat-card h3 {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body.page-dashboard .stat-number,
+body.page-users .stats-grid .stat-number {
+    color: white;
+    font-size: 2.25rem;
+    font-weight: 700;
+}
+
+body.page-dashboard .dashboard-section {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-top: 1.5rem;
+}
+
+/* Tables - one consistent look across every admin page */
+body.page-dashboard .admin-table,
+body.page-products .admin-table,
+body.page-categories .admin-table,
+body.page-orders .admin-table,
+body.page-users .admin-table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+body.page-dashboard .admin-table th,
+body.page-products .admin-table th,
+body.page-categories .admin-table th,
+body.page-orders .admin-table th,
+body.page-users .admin-table th {
+    background: #111827;
+    color: white;
+    font-weight: 600;
+}
+
+body.page-dashboard .admin-table tr:hover,
+body.page-products .admin-table tr:hover,
+body.page-categories .admin-table tr:hover,
+body.page-orders .admin-table tr:hover,
+body.page-users .admin-table tr:hover {
+    background: #faf5ff;
+}
+
+/* Buttons - the same brand gradient used sitewide */
+body.page-products .btn-primary,
+body.page-categories .btn-primary,
+body.page-orders .btn-primary,
+body.page-users .btn-primary,
+body.page-product-add .btn-primary,
+body.page-product-edit .btn-primary {
+    background: linear-gradient(90deg, #7b2ff7, #f107a3, #ff8a3d);
+    background-size: 200% auto;
+    border: none;
+}
+
+body.page-products .btn-primary:hover,
+body.page-categories .btn-primary:hover,
+body.page-orders .btn-primary:hover,
+body.page-users .btn-primary:hover,
+body.page-product-add .btn-primary:hover,
+body.page-product-edit .btn-primary:hover {
+    background-position: right center;
+}
+
+/* Orders filter bar */
+body.page-orders .filter-bar {
+    background: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    border: 1px solid #e5e7eb;
+}
+
+body.page-orders .filter-link {
+    background: white;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+}
+
+body.page-orders .filter-link:hover,
+body.page-orders .filter-link.active {
+    background: linear-gradient(90deg, #4a90e2, #7b2ff7);
+    color: white;
+    border-color: transparent;
+}
+
+/* Product add / edit forms */
+body.page-product-add .admin-form,
+body.page-product-edit .admin-form {
+    background: #ffffff;
+    padding: 1.75rem;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+body.page-product-add .form-group input,
+body.page-product-add .form-group select,
+body.page-product-add .form-group textarea,
+body.page-product-edit .form-group input,
+body.page-product-edit .form-group select,
+body.page-product-edit .form-group textarea {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+body.page-product-add .form-group input:focus,
+body.page-product-add .form-group select:focus,
+body.page-product-add .form-group textarea:focus,
+body.page-product-edit .form-group input:focus,
+body.page-product-edit .form-group select:focus,
+body.page-product-edit .form-group textarea:focus {
+    border-color: var(--section-accent);
+    box-shadow: 0 0 0 3px rgba(123, 47, 247, 0.15);
+    outline: none;
+}
+
+/* ====================================
+   公共页面样式
+   ==================================== */
+
+/* Home/Index - 艺术缤纷风格 (vibrant, painterly palette) */
+body.page-index {
+    background: linear-gradient(120deg, #667eea 0%, #a56cf0 25%, #f093fb 50%, #ff9a6c 75%, #ffd56b 100%);
+    min-height: 100vh;
+}
+
+body.page-index .main-content {
+    background: transparent;
+}
+
+body.page-index .hero-section {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    padding: 4.5rem 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 25px 60px rgba(103, 60, 150, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    text-align: center;
+}
+
+body.page-index .hero-section::before,
+body.page-index .hero-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(10px);
+    opacity: 0.55;
+    z-index: 0;
+}
+
+body.page-index .hero-section::before {
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, #ff9a6c 0%, rgba(255, 154, 108, 0) 70%);
+    top: -100px;
+    left: -80px;
+}
+
+body.page-index .hero-section::after {
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, #667eea 0%, rgba(102, 126, 234, 0) 70%);
+    bottom: -140px;
+    right: -100px;
+}
+
+body.page-index .hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+body.page-index .hero-content h1 {
+    display: inline-block;
+    background: linear-gradient(90deg, #7b2ff7, #f107a3, #ff8a3d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #7b2ff7;
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+body.page-index .hero-content p {
+    color: #6b6480;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+body.page-index .featured-products {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 25px 60px rgba(103, 60, 150, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+body.page-index .section-title {
+    display: inline-block;
+    background: linear-gradient(90deg, #06beb6, #4a90e2, #7b2ff7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #4a90e2;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+body.page-index .products-grid {
+    position: relative;
+    z-index: 1;
+}
+
+body.page-index .product-card {
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(103, 60, 150, 0.15);
+    border-top: 4px solid #a56cf0;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+body.page-index .product-card:nth-child(4n+1) { border-top-color: #f107a3; }
+body.page-index .product-card:nth-child(4n+2) { border-top-color: #ff8a3d; }
+body.page-index .product-card:nth-child(4n+3) { border-top-color: #06beb6; }
+body.page-index .product-card:nth-child(4n+4) { border-top-color: #4a90e2; }
+
+body.page-index .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 34px rgba(103, 60, 150, 0.28);
+}
+
+body.page-index .product-price {
+    color: #f107a3;
+    font-weight: 700;
+}
+
+body.page-index .btn-primary {
+    background: linear-gradient(90deg, #7b2ff7, #f107a3, #ff8a3d);
+    background-size: 200% auto;
+    border: none;
+    box-shadow: 0 8px 22px rgba(241, 7, 163, 0.35);
+    transition: background-position 0.4s, transform 0.2s, box-shadow 0.3s;
+}
+
+body.page-index .btn-primary:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(241, 7, 163, 0.45);
+}
+
+/* Product Detail - 紫色神秘风格 */
+body.page-product {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.page-product .main-content {
+    background: transparent;
+}
+
+body.page-product .main-content .container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+body.page-product .product-detail-content {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.page-product .product-title {
+    color: #667eea;
+    font-weight: 700;
+}
+
+body.page-product .product-price-large {
+    color: #764ba2;
+    font-weight: 700;
+}
+
+body.page-product .product-price-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+body.page-product .product-price-large {
+    color: white;
+}
+
+body.page-product .btn-add-cart {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 10px;
+}
+
+body.page-product .btn-add-cart:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+body.page-product .back-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+body.page-product .back-button:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Checkout - 金色奢华风格 */
+body.page-checkout {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}
+
+body.page-checkout .main-content {
+    background: transparent;
+}
+
+body.page-checkout .main-content .container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+body.page-checkout h1 {
+    color: #fda085;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+body.page-checkout .checkout-summary {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.page-checkout .checkout-summary h2 {
+    color: white;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 1rem;
+}
+
+body.page-checkout .checkout-form-container {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.page-checkout .checkout-form-container h2 {
+    color: #fda085;
+    border-bottom: 3px solid #fda085;
+    padding-bottom: 1rem;
+}
+
+body.page-checkout .form-group input,
+body.page-checkout .form-group textarea {
+    border: 2px solid #fda085;
+    border-radius: 8px;
+}
+
+body.page-checkout .form-group input:focus,
+body.page-checkout .form-group textarea:focus {
+    border-color: #f6d365;
+    box-shadow: 0 0 0 3px rgba(253, 160, 133, 0.25);
+}
+
+body.page-checkout .btn-primary {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    border: none;
+}
+
+body.page-checkout .order-total {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* Login - 深蓝专业风格 */
+body.page-login {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+body.page-login .auth-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+body.page-login .auth-box h1 {
+    color: #1e3c72;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+body.page-login .form-group input {
+    border: 2px solid #1e3c72;
+    border-radius: 8px;
+}
+
+body.page-login .form-group input:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.25);
+}
+
+body.page-login .btn-primary {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border: none;
+}
+
+/* Register - 粉色浪漫风格 */
+body.page-register {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+body.page-register .auth-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+body.page-register .auth-box h1 {
+    color: #f5576c;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+body.page-register .form-group input {
+    border: 2px solid #f5576c;
+    border-radius: 8px;
+}
+
+body.page-register .form-group input:focus {
+    border-color: #f093fb;
+    box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.25);
+}
+
+body.page-register .btn-primary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border: none;
+}
+
+/* Profile - 青色清新风格 */
+body.page-profile {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+body.page-profile .main-content {
+    background: transparent;
+}
+
+body.page-profile .main-content .container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+body.page-profile h1 {
+    color: #4facfe;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+body.page-profile .profile-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #4facfe;
+}
+
+body.page-profile .profile-section h2 {
+    color: #4facfe;
+    border-bottom: 3px solid #4facfe;
+    padding-bottom: 1rem;
+}
+
+body.page-profile .order-card {
+    background: #e3f2fd;
+    border-radius: 10px;
+    padding: 1.5rem;
+    border-left: 4px solid #4facfe;
+}
+
+body.page-profile .btn-primary {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+}
+
+/* Order Detail - 与 Profile 同色系，之前完全没有样式 */
+body.page-profile .order-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+body.page-profile .order-info-section,
+body.page-profile .order-items-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #4facfe;
+}
+
+body.page-profile .order-info-section h2,
+body.page-profile .order-items-section h2 {
+    color: #4facfe;
+    border-bottom: 3px solid #4facfe;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+body.page-profile .info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+body.page-profile .info-table tr {
+    border-bottom: 1px solid #eef6fb;
+}
+
+body.page-profile .info-table tr:last-child {
+    border-bottom: none;
+}
+
+body.page-profile .info-table th,
+body.page-profile .info-table td {
+    padding: 0.85rem 0.5rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+body.page-profile .info-table th {
+    width: 180px;
+    color: #666;
+    font-weight: 600;
+}
+
+body.page-profile .order-items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+body.page-profile .order-items-table thead th {
+    background: #e3f2fd;
+    color: #0288d1;
+    text-align: left;
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+}
+
+body.page-profile .order-items-table thead th:not(:first-child),
+body.page-profile .order-items-table tbody td:not(:first-child) {
+    text-align: center;
+}
+
+body.page-profile .order-items-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid #f0f4f8;
+    vertical-align: middle;
+}
+
+body.page-profile .order-items-table tfoot td {
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+body.page-profile .order-items-table .text-right {
+    text-align: right;
+}
+
+body.page-profile .order-item-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+body.page-profile .order-item-image {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f4f8fb;
+}
+
+body.page-profile .order-item-image .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+body.page-profile .order-detail .order-actions {
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    body.page-profile .info-table th {
+        width: 130px;
+    }
+
+    body.page-profile .order-items-table thead {
+        display: none;
+    }
+
+    body.page-profile .order-items-table,
+    body.page-profile .order-items-table tbody,
+    body.page-profile .order-items-table tr,
+    body.page-profile .order-items-table td {
+        display: block;
+        width: 100%;
+    }
+
+    body.page-profile .order-items-table tr {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f4f8;
+    }
+
+    body.page-profile .order-items-table tbody td {
+        border-bottom: none;
+        padding: 0.35rem 0;
+    }
+
+    body.page-profile .order-items-table tbody td:not(:first-child) {
+        text-align: left;
+        padding-left: 76px;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    body.page-dashboard h1,
+    body.page-products h1,
+    body.page-categories h1,
+    body.page-orders h1,
+    body.page-users h1,
+    body.page-product-add h1,
+    body.page-product-edit h1,
+    body.page-index .hero-content h1,
+    body.page-index .section-title,
+    body.page-checkout h1,
+    body.page-profile h1 {
+        font-size: 1.6rem;
+    }
+    
+    body.page-index .hero-content p {
+        font-size: 1rem;
+    }
+}
+

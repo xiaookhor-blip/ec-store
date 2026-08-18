@@ -1,0 +1,64 @@
+# ====================================
+# Apache 配置文件
+# ====================================
+
+# 启用重写引擎
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # 如果访问根目录且不是文件/目录，使用根目录的 index.php（会自动重定向）
+    # 如果根目录有 index.php，Apache 会优先加载它
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^$ index.php [L]
+</IfModule>
+
+# 设置默认首页（DirectoryIndex）
+DirectoryIndex index.php index.html
+
+# 防止访问敏感文件
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 防止访问配置文件
+<FilesMatch "(config|includes|database)\.(php|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 设置默认字符集
+AddDefaultCharset UTF-8
+
+# 启用错误页面（可选）
+# ErrorDocument 404 /public/404.php
+
+# 限制文件上传大小（在PHP配置中设置更有效）
+# php_value upload_max_filesize 5M
+# php_value post_max_size 5M
+
+# 启用压缩（如果支持）
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript
+</IfModule>
+
+# 设置缓存（可选，用于静态资源）
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# 安全头部
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+

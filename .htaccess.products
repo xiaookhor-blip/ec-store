@@ -1,0 +1,18 @@
+# 商品图片目录的 .htaccess 文件
+# 将此文件重命名为 .htaccess 并放在 assets/images/products/ 目录中
+
+# 允许访问图片文件
+<FilesMatch "\.(jpg|jpeg|png|gif)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# 禁止执行 PHP 文件（安全考虑）
+<FilesMatch "\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 防止目录列表
+Options -Indexes
+

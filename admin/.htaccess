@@ -1,0 +1,15 @@
+# 管理员目录的 Apache 配置
+# Admin directory Apache configuration
+
+# 设置默认首页
+DirectoryIndex index.php
+
+# 允许访问 PHP 文件
+<FilesMatch "\.php$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# 安全：此目录需要通过 PHP 代码验证管理员权限
+# Security: This directory requires admin authentication via PHP code
+
